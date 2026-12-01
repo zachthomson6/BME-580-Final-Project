@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-01T18:34:04.169544Z",
+  "_captured_run_id": "r_c6026f358a7f4474bacfe3e61f3e4f1a",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ADAMS1.ADAMS1TRK_R has 20 observations and 120 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

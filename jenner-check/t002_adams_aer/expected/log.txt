@@ -1,0 +1,36 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Command file to read ASCII data file into SAS /*
+4          /* Note 1: change SAS library and dataset name as necessary */
+5          LIBNAME ADAMS1 '.';
+NOTE: Library ADAMS1 assigned path=..
+6          DATA ADAMS1.Adams1AE_R;
+7
+8          /* Note 2: change location of input data file to match your system */
+9
+10         INFILE DATALINES LRECL = 16;
+11         INPUT
+12            HHID $ 1 - 6
+13            PN $ 7 - 9
+14            ADAMSSID $ 10 - 14
+15            AETOTNUM  15 - 16
+16         ;
+17
+18         LABEL
+19            HHID = 'HOUSEHOLD IDENTIFIER'
+20            PN = 'PERSON NUMBER'
+21            ADAMSSID = 'ADAMS SUBJECT IDENTIFIER'
+22            AETOTNUM = 'TOTAL NUMBER OF DRUGS REPORTED'
+23         ;
+24         DATALINES;
+45         ;
+46         RUN;
+NOTE: DATA ADAMS1.ADAMS1AE_R
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: The data set ADAMS1.ADAMS1AE_R has 20 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
