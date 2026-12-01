@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_adams_trk",
+  "source_file": "adams1trk/ADAMS1TRK_R.sas",
+  "source_blob_sha": "dbe0a4139e4c6eb1d25f56f2c2e60bb89250d4de",
+  "source_commit": "5b8e33a9360e27c56f2d2be1c6aa9c18c5487756",
+  "notes": "Fixed-width INPUT reader; LIBNAME/INFILE paths redirected, first 20 records of the matching .da inlined as DATALINES."
+}

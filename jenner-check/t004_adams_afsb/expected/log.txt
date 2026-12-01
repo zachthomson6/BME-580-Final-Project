@@ -1,0 +1,62 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Command file to read ASCII data file into SAS /*
+4          /* Note 1: change SAS library and dataset name as necessary */
+5          LIBNAME ADAMS1 '.';
+NOTE: Library ADAMS1 assigned path=..
+6          DATA ADAMS1.Adams1AF_SB;
+7
+8          /* Note 2: change location of input data file to match your system */
+9
+10         INFILE DATALINES LRECL = 38;
+11         INPUT
+12            HHID $ 1 - 6
+13            PN $ 7 - 9
+14            AFSNUM  10 - 11
+15            ADAMSSID $ 12 - 16
+16            AFSIB $ 17 - 21
+17            AFSRELAT  22 - 22
+18            AFSLIVING  23 - 23
+19            AFSAGE  24 - 26
+20            AFSMEDPX  27 - 27
+21            AFSMEMPX  28 - 28
+22            AFSAGEPX  29 - 31
+23            AFSSUDDEN  32 - 32
+24            AFSWORSEN  33 - 33
+25            AFSLIMITS  34 - 34
+26            AFSDRDX  35 - 35
+27            AFSDXSPECCD  36 - 37
+28            AFSAUTOP  38 - 38
+29         ;
+30
+31         LABEL
+32            HHID = "HOUSEHOLD IDENTIFIER"
+33            PN = "PERSON NUMBER"
+34            AFSNUM = "SIBLING NUMBER"
+35            ADAMSSID = "ADAMS SUBJECT IDENTIFIER"
+36            AFSIB = "SIBLING NUMBER AS CODED ON CHART"
+37            AFSRELAT = "RELATIONSHIP OF SIBLING TO SUBJECT"
+38            AFSLIVING = "IS SIBLING LIVING OR DECEASED"
+39            AFSAGE = "CURRENT AGE OR AGE AT DEATH OF SIBLING"
+40            AFSMEDPX = "DID SIBLING HAVE A MEDICAL PROBLEM"
+41            AFSMEMPX = "DID SIBLING EVER HAVE MEMORY PROBLEMS"
+42            AFSAGEPX = "AGE MEMORY PROBLEMS BEGAN - SIBLING"
+43            AFSSUDDEN = "MEM PROBLEM BEGAN SUDDENLY/SLOWLY-SIBLING"
+44            AFSWORSEN = "MEMORY PROBLEMS WORSEN OVER TIME-SIBLING"
+45            AFSLIMITS = "MEM PROB CAUSE DAILY LIMITATIONS-SIBLING"
+46            AFSDRDX = "DR DIAGNOSED CAUSE OF MEM TROUBLE-SIBLING"
+47            AFSDXSPECCD = "MEMORY TROUBLE DIAGNOSIS - SIBLING"
+48            AFSAUTOP = "AUTOPSY PERFORMED ON SIBLING"
+49         ;
+50         DATALINES;
+71         ;
+72         RUN;
+NOTE: DATA ADAMS1.ADAMS1AF_SB
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: The data set ADAMS1.ADAMS1AF_SB has 20 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

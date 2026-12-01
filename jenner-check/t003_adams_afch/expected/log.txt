@@ -1,0 +1,62 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Command file to read ASCII data file into SAS /*
+4          /* Note 1: change SAS library and dataset name as necessary */
+5          LIBNAME ADAMS1 '.';
+NOTE: Library ADAMS1 assigned path=..
+6          DATA ADAMS1.Adams1AF_CH;
+7
+8          /* Note 2: change location of input data file to match your system */
+9
+10         INFILE DATALINES LRECL = 38;
+11         INPUT
+12            HHID $ 1 - 6
+13            PN $ 7 - 9
+14            AFCNUM  10 - 11
+15            ADAMSSID $ 12 - 16
+16            AFCHILD $ 17 - 21
+17            AFCRELAT  22 - 22
+18            AFCLIVING  23 - 23
+19            AFCAGE  24 - 26
+20            AFCMEDPX  27 - 27
+21            AFCMEMPX  28 - 28
+22            AFCAGEPX  29 - 31
+23            AFCSUDDEN  32 - 32
+24            AFCWORSEN  33 - 33
+25            AFCLIMITS  34 - 34
+26            AFCDRDX  35 - 35
+27            AFCDXSPECCD  36 - 37
+28            AFCAUTOP  38 - 38
+29         ;
+30
+31         LABEL
+32            HHID = "HOUSEHOLD IDENTIFIER"
+33            PN = "PERSON NUMBER"
+34            AFCNUM = "CHILD NUMBER"
+35            ADAMSSID = "ADAMS SUBJECT IDENTIFIER"
+36            AFCHILD = "CHILD NUMBER AS CODED ON CHART"
+37            AFCRELAT = "RELATIONSHIP OF CHILD TO SUBJECT"
+38            AFCLIVING = "IS CHILD LIVING OR DECEASED"
+39            AFCAGE = "CURRENT AGE OR AGE AT DEATH OF CHILD"
+40            AFCMEDPX = "DID CHILD HAVE A MEDICAL PROBLEM"
+41            AFCMEMPX = "DID CHILD EVER HAVE MEMORY PROBLEMS"
+42            AFCAGEPX = "AGE MEMORY PROBLEMS BEGAN - CHILD"
+43            AFCSUDDEN = "MEM PROBLEM BEGAN SUDDENLY/SLOWLY-CHILD"
+44            AFCWORSEN = "MEMORY PROBLEMS WORSEN OVER TIME-CHILD"
+45            AFCLIMITS = "MEM PROB CAUSE DAILY LIMITATIONS-CHILD"
+46            AFCDRDX = "DR DIAGNOSED CAUSE OF MEM TROUBLE-CHILD"
+47            AFCDXSPECCD = "MEMORY TROUBLE DIAGNOSIS - CHILD"
+48            AFCAUTOP = "AUTOPSY PERFORMED ON CHILD"
+49         ;
+50         DATALINES;
+71         ;
+72         RUN;
+NOTE: DATA ADAMS1.ADAMS1AF_CH
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: The data set ADAMS1.ADAMS1AF_CH has 20 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
